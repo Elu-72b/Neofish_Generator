@@ -58,7 +58,7 @@
 ## 🗂️ ディレクトリ構成
 
 ```
-dojo-name-generator/
+neofish_generator/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── .env
@@ -82,8 +82,8 @@ dojo-name-generator/
 ### 1. リポジトリをクローン
 
 ```bash
-git clone https://github.com/yourname/dojo-name-generator.git
-cd dojo-name-generator
+git clone https://github.com/yourname/neofish_generator.git
+cd neofish_generator
 ```
 
 ### 2. `.env` ファイルを作成
@@ -173,3 +173,4 @@ MIT License
 ---
 
 *🐟 あなただけの新種ドジョウを発見しよう。*
+# Neofish_Generator
