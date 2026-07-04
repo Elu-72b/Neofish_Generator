@@ -1,0 +1,15 @@
+# 秘密情報(絶対にコミットしない)
+.env
+*.env
+!.env.example
+
+# Claude Code(ローカルの計画・作業ツリー)
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
