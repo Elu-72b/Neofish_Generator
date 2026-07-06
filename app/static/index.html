@@ -2,9 +2,28 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>新種ドジョウ和名ジェネレーター</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>🐟 新種ドジョウ和名ジェネレーター</h1>
+  <main class="container">
+    <h1>🐟 新種ドジョウ和名ジェネレーター</h1>
+    <p class="lead">あなたの「今」を、新種のドジョウで表現しよう。</p>
+
+    <!-- STEP1: 和名生成 -->
+    <section id="name-section">
+      <h2>キーワードを入力(1〜3個)</h2>
+      <div class="keyword-inputs">
+        <input type="text" id="kw1" maxlength="20" placeholder="例: お腹空いた">
+        <input type="text" id="kw2" maxlength="20" placeholder="例: ご飯作る(任意)">
+        <input type="text" id="kw3" maxlength="20" placeholder="例: 眠い(任意)">
+      </div>
+      <button id="generate-name-btn">新種ドジョウを発見する</button>
+      <p id="name-result" class="name-result" hidden></p>
+      <p id="error-message" class="error" hidden></p>
+    </section>
+  </main>
+  <script src="/static/main.js"></script>
 </body>
 </html>
