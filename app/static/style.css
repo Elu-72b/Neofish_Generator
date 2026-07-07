@@ -1,5 +1,20 @@
-body { font-family: sans-serif; max-width: 600px; margin: 40px auto; text-align: center; }
-.form { display: flex; flex-direction: column; gap: 12px; }
-input, button { padding: 10px; font-size: 16px; }
-.result { margin-top: 24px; font-size: 24px; font-weight: bold; }
-.result img { max-width: 100%; margin-top: 16px; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #eef6f9;
+  color: #1e3a4c;
+  margin: 0;
+}
+.container { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+.lead { color: #4a6b7c; }
+.keyword-inputs { display: grid; gap: 8px; margin-bottom: 16px; }
+input[type="text"] {
+  padding: 12px; border: 1px solid #b5cfdc; border-radius: 8px; font-size: 16px;
+}
+button {
+  padding: 12px 20px; border: none; border-radius: 8px;
+  background: #1f7a99; color: #fff; font-size: 16px; cursor: pointer;
+}
+button:disabled { background: #9bb9c6; cursor: wait; }
+.name-result { font-size: 1.6rem; font-weight: bold; margin-top: 16px; }
+.error { color: #c0392b; }
