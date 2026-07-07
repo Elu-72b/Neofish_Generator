@@ -18,3 +18,15 @@ button {
 button:disabled { background: #9bb9c6; cursor: wait; }
 .name-result { font-size: 1.6rem; font-weight: bold; margin-top: 16px; }
 .error { color: #c0392b; }
+.name-result-area { margin-top: 16px; display: grid; gap: 6px; }
+.name-result-area label { font-size: 13px; color: #4a6b7c; }
+input.name-result {
+  font-size: 1.4rem; font-weight: bold; color: #1e3a4c;
+  padding: 10px 12px; border: 1px dashed #b5cfdc; border-radius: 8px;
+  background: #fff;
+}
+input.name-result:focus { border-style: solid; outline: 2px solid #1f7a99; }
+.reset-name {
+  justify-self: start; padding: 6px 12px; font-size: 13px;
+  background: transparent; color: #1f7a99; border: 1px solid #b5cfdc;
+}

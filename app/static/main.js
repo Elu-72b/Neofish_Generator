@@ -1,9 +1,19 @@
 const nameBtn = document.getElementById("generate-name-btn");
-const nameResult = document.getElementById("name-result");
 const errorMessage = document.getElementById("error-message");
+// 変更: nameResult は <p> ではなく <input> になった
+const nameResultArea = document.getElementById("name-result-area");
+const nameResult = document.getElementById("name-result");
+const resetNameBtn = document.getElementById("reset-name-btn");
 
-// あとで画像生成でも使うので、生成した和名とキーワードを保持しておく
-const state = { name: null, keywords: [] };
+// state に「生成されたままの和名」も持たせる(戻すボタン用)
+const state = { name: null, generatedName: null, keywords: [] };
+
+// 編集後の和名を整えて返す(空なら null)
+function normalizeName(value) {
+  const name = value.trim();
+  if (!name) return null;
+  return name.endsWith("ドジョウ") ? name : `${name}ドジョウ`;
+}
 
 function showError(message) {
   errorMessage.textContent = message;
@@ -43,9 +53,10 @@ nameBtn.addEventListener("click", async () => {
       return;
     }
     state.name = data.name;
-    state.keywords = keywords;
-    nameResult.textContent = data.name;
-    nameResult.hidden = false;
+    state.generatedName = data.name; // 戻すボタン用に保存
+    state.keywords = keywords; // ★画像生成はこの時点のキーワードを使い続ける
+    nameResult.value = data.name;
+    nameResultArea.hidden = false;
   } catch {
     showError("通信に失敗しました。ネットワークを確認してください。");
   } finally {
@@ -53,3 +64,30 @@ nameBtn.addEventListener("click", async () => {
     nameBtn.textContent = "新種ドジョウを発見する";
   }
 });
+
+// 書き換えのたびに state.name を更新(空のときは null にしておく)
+nameResult.addEventListener("input", () => {
+  state.name = normalizeName(nameResult.value);
+});
+
+// 入力欄を離れたとき、「ドジョウ」を自動補完した結果を見た目にも反映する
+nameResult.addEventListener("blur", () => {
+  if (state.name) nameResult.value = state.name;
+});
+
+// 生成されたままの和名に戻す
+resetNameBtn.addEventListener("click", () => {
+  state.name = state.generatedName;
+  nameResult.value = state.generatedName ?? "";
+});
+
+// 画像生成(ブランチ03)の前に呼ぶ: 編集後の和名が有効かチェック
+function validateEditedName() {
+  if (!state.name) {
+    showError(
+      "和名が空です。和名を入力するか「生成された和名に戻す」を押してください",
+    );
+    return false;
+  }
+  return true;
+}
