@@ -1,3 +1,5 @@
+const nameBtn = document.getElementById("generate-name-btn");
+const errorMessage = document.getElementById("error-message");
 // 変更: nameResult は <p> ではなく <input> になった
 const nameResultArea = document.getElementById("name-result-area");
 const nameResult = document.getElementById("name-result");
@@ -78,3 +80,14 @@ resetNameBtn.addEventListener("click", () => {
   state.name = state.generatedName;
   nameResult.value = state.generatedName ?? "";
 });
+
+// 画像生成(ブランチ03)の前に呼ぶ: 編集後の和名が有効かチェック
+function validateEditedName() {
+  if (!state.name) {
+    showError(
+      "和名が空です。和名を入力するか「生成された和名に戻す」を押してください",
+    );
+    return false;
+  }
+  return true;
+}
