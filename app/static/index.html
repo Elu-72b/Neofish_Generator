@@ -20,7 +20,13 @@
         <input type="text" id="kw3" maxlength="20" placeholder="例: 眠い(任意)">
       </div>
       <button id="generate-name-btn">新種ドジョウを発見する</button>
-      <p id="name-result" class="name-result" hidden></p>
+
+      <div id="name-result-area" class="name-result-area" hidden>
+        <label for="name-result">生成された和名(自由に書き換えOK)</label>
+        <input type="text" id="name-result" class="name-result" maxlength="25">
+        <button id="reset-name-btn" type="button" class="reset-name">生成された和名に戻す</button>
+      </div>
+
       <p id="error-message" class="error" hidden></p>
     </section>
   </main>
