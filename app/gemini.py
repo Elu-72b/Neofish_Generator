@@ -3,6 +3,8 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
+from app.schemas import KeywordInput
+
 load_dotenv()  # Docker外で直接実行したときも .env を読めるように
 
 _client: genai.Client | None = None
@@ -12,10 +14,12 @@ TEXT_MODEL = "gemini-2.5-flash"
 NAME_PROMPT = """あなたは新種のドジョウに和名を付ける命名の専門家です。
 以下のキーワードから、新種ドジョウの和名を1つだけ作ってください。
 
-キーワード: {keywords}
+キーワード(それぞれの扱い方に従うこと):
+{keywords}
 
 ルール:
-- キーワードをカタカナに変換し、必要なら関連する語をカタカナで補って組み合わせる
+- 「変換」の語は、漢字をカタカナに直すか、自然な略称にして和名に組み込む
+- 「そのまま」の語は、変換せずその表記のまま和名に必ず含める
 - 必ず「ドジョウ」で終わる
 - 全体で25文字以内
 - 実在のドジョウ和名(例: トウカイナガレホトケドジョウ)のような学術的な響きにする
@@ -34,8 +38,18 @@ def get_client() -> genai.Client:
     return _client
 
 
-def generate_name(keywords: list[str]) -> str:
-    prompt = NAME_PROMPT.format(keywords="、".join(keywords))
+def _format_keywords(keywords: list[KeywordInput]) -> str:
+    lines = []
+    for kw in keywords:
+        if kw.mode == "asis":
+            lines.append(f'- 「{kw.text}」… そのまま(この表記のまま和名に入れる)')
+        else:
+            lines.append(f'- 「{kw.text}」… 変換(カタカナまたは略称にして和名に入れる)')
+    return "\n".join(lines)
+
+
+def generate_name(keywords: list[KeywordInput]) -> str:
+    prompt = NAME_PROMPT.format(keywords=_format_keywords(keywords))
     response = get_client().models.generate_content(
         model=TEXT_MODEL,
         contents=prompt,
@@ -43,7 +57,6 @@ def generate_name(keywords: list[str]) -> str:
     name = (response.text or "").strip()
     if not name:
         raise RuntimeError("和名を生成できませんでした")
-    # モデルが「ドジョウ」を付け忘れたときの保険
     if not name.endswith("ドジョウ"):
         name += "ドジョウ"
     return name
