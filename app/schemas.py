@@ -1,19 +1,31 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 
+class KeywordInput(BaseModel):
+    text: str
+    mode: Literal["convert", "asis"] = "convert"  # 既定は従来どおり変換
+
+    @field_validator("text")
+    @classmethod
+    def check_text(cls, text: str) -> str:
+        text = text.strip()
+        if len(text) > 20:
+            raise ValueError("キーワードは1つ20文字以内で入力してください")
+        return text
+
+
 class GenerateNameRequest(BaseModel):
-    # 「1〜3個のリスト」という制約はFastAPIが自動でチェックしてくれる
-    keywords: list[str] = Field(min_length=1, max_length=3)
+    keywords: list[KeywordInput] = Field(min_length=1, max_length=3)
 
     @field_validator("keywords")
     @classmethod
-    def check_keywords(cls, keywords: list[str]) -> list[str]:
-        # 前後の空白を除き、空文字だけの要素は捨てる
-        cleaned = [k.strip() for k in keywords if k.strip()]
+    def drop_empty(cls, keywords: list[KeywordInput]) -> list[KeywordInput]:
+        # text が空の行は捨てる(フロントで未入力の枠を送ってきた場合の保険)
+        cleaned = [kw for kw in keywords if kw.text]
         if not cleaned:
             raise ValueError("キーワードを1つ以上入力してください")
-        if any(len(k) > 20 for k in cleaned):
-            raise ValueError("キーワードは1つ20文字以内で入力してください")
         return cleaned
 
 

@@ -30,3 +30,9 @@ input.name-result:focus { border-style: solid; outline: 2px solid #1f7a99; }
   justify-self: start; padding: 6px 12px; font-size: 13px;
   background: transparent; color: #1f7a99; border: 1px solid #b5cfdc;
 }
+.keyword-row { display: flex; gap: 8px; align-items: center; }
+.keyword-row .kw-text { flex: 1; font-size: 24px; padding: 8px; }
+.kw-mode {
+  padding: 10px 8px; border: 1px solid #b5cfdc; border-radius: 8px;
+  font-size: 14px; background: #fff;
+}
