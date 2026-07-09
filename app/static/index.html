@@ -15,9 +15,27 @@
     <section id="name-section">
       <h2>キーワードを入力(1〜3個)</h2>
       <div class="keyword-inputs">
-        <input type="text" id="kw1" maxlength="20" placeholder="例: お腹空いた">
-        <input type="text" id="kw2" maxlength="20" placeholder="例: ご飯作る(任意)">
-        <input type="text" id="kw3" maxlength="20" placeholder="例: 眠い(任意)">
+        <div class="keyword-row">
+          <input type="text" id="kw1" class="kw-text" maxlength="20" placeholder="例: お腹空いた">
+          <select id="mode1" class="kw-mode" aria-label="1個目の扱い方">
+            <option value="convert">カタカナ/略称に変換</option>
+            <option value="asis">そのまま使う</option>
+          </select>
+        </div>
+        <div class="keyword-row">
+          <input type="text" id="kw2" class="kw-text" maxlength="20" placeholder="例: ご飯作る(任意)">
+          <select id="mode2" class="kw-mode" aria-label="2個目の扱い方">
+            <option value="convert">カタカナ/略称に変換</option>
+            <option value="asis">そのまま使う</option>
+          </select>
+        </div>
+        <div class="keyword-row">
+          <input type="text" id="kw3" class="kw-text" maxlength="20" placeholder="例: 眠い(任意)">
+          <select id="mode3" class="kw-mode" aria-label="3個目の扱い方">
+            <option value="convert">カタカナ/略称に変換</option>
+            <option value="asis">そのまま使う</option>
+          </select>
+        </div>
       </div>
       <button id="generate-name-btn">新種ドジョウを発見する</button>
 

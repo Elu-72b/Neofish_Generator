@@ -25,9 +25,16 @@ function clearError() {
 }
 
 function collectKeywords() {
-  return ["kw1", "kw2", "kw3"]
-    .map((id) => document.getElementById(id).value.trim())
-    .filter((v) => v !== "");
+  return [
+    ["kw1", "mode1"],
+    ["kw2", "mode2"],
+    ["kw3", "mode3"],
+  ]
+    .map(([textId, modeId]) => ({
+      text: document.getElementById(textId).value.trim(),
+      mode: document.getElementById(modeId).value,
+    }))
+    .filter((kw) => kw.text !== "");
 }
 
 nameBtn.addEventListener("click", async () => {
@@ -45,7 +52,7 @@ nameBtn.addEventListener("click", async () => {
     const res = await fetch("/api/generate-name", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ keywords }),
+      body: JSON.stringify({ keywords }), // keywords は [{text, mode}] の配列
     });
     const data = await res.json();
     if (!res.ok) {
@@ -53,8 +60,9 @@ nameBtn.addEventListener("click", async () => {
       return;
     }
     state.name = data.name;
-    state.generatedName = data.name; // 戻すボタン用に保存
-    state.keywords = keywords; // ★画像生成はこの時点のキーワードを使い続ける
+    state.generatedName = data.name;
+    // ★画像生成(03)は文字列の配列を期待するので、text だけ取り出して保持する
+    state.keywords = keywords.map((kw) => kw.text);
     nameResult.value = data.name;
     nameResultArea.hidden = false;
   } catch {
