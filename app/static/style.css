@@ -36,3 +36,8 @@ input.name-result:focus { border-style: solid; outline: 2px solid #1f7a99; }
   padding: 10px 8px; border: 1px solid #b5cfdc; border-radius: 8px;
   font-size: 14px; background: #fff;
 }
+.option-row { display: flex; gap: 16px; margin-bottom: 16px; }
+.option-row label { display: grid; gap: 4px; font-size: 14px; }
+select { padding: 10px; border: 1px solid #b5cfdc; border-radius: 8px; font-size: 16px; }
+#result-image { max-width: 100%; border-radius: 12px; margin: 12px 0; display: block; }
+.base-fish { color: #4a6b7c; font-size: 14px; }

@@ -47,6 +47,36 @@
 
       <p id="error-message" class="error" hidden></p>
     </section>
+
+    <!-- STEP2: 画像生成(和名生成後に表示される) -->
+    <section id="image-section" hidden>
+      <h2>画像を作成しよう</h2>
+      <div class="option-row">
+        <label>背景
+          <select id="background">
+            <option value="川底">川底</option>
+            <option value="水流">水流</option>
+            <option value="ポップ">ポップ</option>
+            <option value="宇宙">宇宙</option>
+          </select>
+        </label>
+        <label>雰囲気
+          <select id="mood">
+            <option value="写真風">写真風</option>
+            <option value="かわいい">かわいい</option>
+            <option value="ジブリ風">ジブリ風</option>
+            <option value="ホラー">ホラー</option>
+          </select>
+        </label>
+      </div>
+      <button id="generate-image-btn">画像を作成する</button>
+
+      <div id="image-result" hidden>
+        <p id="base-fish-label" class="base-fish"></p>
+        <img id="result-image" alt="">
+        <button id="save-image-btn">画像を保存する</button>
+      </div>
+    </section>
   </main>
   <script src="/static/main.js"></script>
 </body>
