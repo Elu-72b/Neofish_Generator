@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -31,3 +32,39 @@ class GenerateNameRequest(BaseModel):
 
 class GenerateNameResponse(BaseModel):
     name: str
+
+
+class Background(str, Enum):
+    """背景の選択肢。Enumにすることで、この4つ以外はFastAPIが自動で422にする"""
+    kawazoko = "川底"
+    suiryu = "水流"
+    pop = "ポップ"
+    uchu = "宇宙"
+
+
+class Mood(str, Enum):
+    photo = "写真風"
+    kawaii = "かわいい"
+    ghibli = "ジブリ風"
+    horror = "ホラー"
+
+
+class GenerateImageRequest(BaseModel):
+    # name はユーザーが編集した和名が来ることもある(ブランチ02b)。サーバー側でも防御する
+    name: str = Field(min_length=1, max_length=30)
+    keywords: list[str] = Field(min_length=1, max_length=3)
+    background: Background
+    mood: Mood
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, name: str) -> str:
+        name = name.strip()
+        if not name.endswith("ドジョウ"):
+            raise ValueError("和名は「ドジョウ」で終わる必要があります")
+        return name
+
+
+class GenerateImageResponse(BaseModel):
+    image: str        # base64エンコードしたPNG
+    base_fish: str    # 選ばれたベース種(画面に「ベース: マドジョウ」と出せる)
