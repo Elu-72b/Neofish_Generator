@@ -65,6 +65,7 @@ nameBtn.addEventListener("click", async () => {
     state.keywords = keywords.map((kw) => kw.text);
     nameResult.value = data.name;
     nameResultArea.hidden = false;
+    imageSection.hidden = false; // 画像生成セクションを表示
   } catch {
     showError("通信に失敗しました。ネットワークを確認してください。");
   } finally {
@@ -99,3 +100,53 @@ function validateEditedName() {
   }
   return true;
 }
+
+// ===== 画像生成(STEP2) =====
+const imageSection = document.getElementById("image-section");
+const imageBtn = document.getElementById("generate-image-btn");
+const imageResult = document.getElementById("image-result");
+const resultImage = document.getElementById("result-image");
+const baseFishLabel = document.getElementById("base-fish-label");
+const saveBtn = document.getElementById("save-image-btn");
+
+imageBtn.addEventListener("click", async () => {
+  clearError();
+  if (!validateEditedName()) return; // 編集後の和名が空なら進めない(ブランチ02b)
+  imageBtn.disabled = true;
+  imageBtn.textContent = "新種ドジョウを描いています…(10秒ほどかかります)";
+
+  try {
+    const res = await fetch("/api/generate-image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: state.name,
+        keywords: state.keywords,
+        background: document.getElementById("background").value,
+        mood: document.getElementById("mood").value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showError(data.detail ?? "エラーが発生しました");
+      return;
+    }
+    resultImage.src = `data:image/png;base64,${data.image}`;
+    resultImage.alt = state.name;
+    baseFishLabel.textContent = `ベースのドジョウ: ${data.base_fish}`;
+    imageResult.hidden = false;
+  } catch {
+    showError("通信に失敗しました。ネットワークを確認してください。");
+  } finally {
+    imageBtn.disabled = false;
+    imageBtn.textContent = "画像を作成する";
+  }
+});
+
+// 「画像を保存する」: base64画像をそのままダウンロード(サーバー保存なし)
+saveBtn.addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = resultImage.src;
+  a.download = `${state.name}.png`;
+  a.click();
+});
